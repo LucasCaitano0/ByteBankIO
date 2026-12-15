@@ -24,12 +24,12 @@ partial class Program
 
     static ContaCorrente ConverterStringParaContaCorrente(string linha)
     {
-        // 375 4644 2483.13 Jonetan
-        var campos = linha.Split(' ');
+        // 375,4644,2483.13,Jonetan
+        var campos = linha.Split(',');
 
         var agencia = campos[0];
         var numero = campos[1];
-        var saldo = campos[2];
+        var saldo = campos[2].Replace('.', ',');
         var nomeTitular = campos[3];
 
         var agenciaComInt = int.Parse(agencia);
@@ -39,7 +39,7 @@ partial class Program
         var titular = new Cliente();
         titular.Nome = nomeTitular;
 
-        var resultado = new ContaCorrente(agenciaComoInt, numeroComoInt);
+        var resultado = new ContaCorrente(agenciaComInt, numeroComInt);
         resultado.Depositar(saldoComDouble);
         resultado.Titular = titular;
          

@@ -17,4 +17,14 @@ partial class Program
             fluxoDeArquivo.Write(bytes, 0, bytes.Length);
         }
     }
+
+    static void CriandoArquivoComWriter()
+    {
+        var caminhoNovoArquivo = "contasExportadas.csv";
+        using (var fluxoDeArquivo = new FileStream(caminhoNovoArquivo, FileMode.Create))
+        using (var escritor = new StreamWriter(fluxoDeArquivo))
+        {
+            escritor.Write("456, 8745, 4782.40, Pedro Silva");
+        }
+    }
 }

@@ -5,7 +5,7 @@ partial class Program
 {
     static void Main(string[] args)
     {
-        CriandoArquivo();
+        CriandoArquivoComWriter();
 
         Console.ReadLine();
 

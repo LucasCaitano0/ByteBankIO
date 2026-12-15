@@ -27,4 +27,21 @@ partial class Program
             escritor.Write("456, 8745, 4782.40, Pedro Silva");
         }
     }
+
+    static void TestaEscrita()
+    {
+        var caminhoNovoArquivo = "Teste.txt";
+
+        using (var fluxoDeArquivo = new FileStream(caminhoNovoArquivo, FileMode.Create))
+        using (var escritor = new StreamWriter(fluxoDeArquivo))
+        {
+            for(int i = 0; i < 100000; i++)
+            {
+                escritor.WriteLine($"Linha {i}");
+                Console.WriteLine($"Linha {i} foi escrita no arquivo. Tecle enter para adicionar mais uma linha...");
+                Console.ReadLine();
+            }
+        }
+    }
+
 }

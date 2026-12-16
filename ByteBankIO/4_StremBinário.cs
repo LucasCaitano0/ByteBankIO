@@ -17,4 +17,20 @@ partial class Program
             escritor.Write("Pedro Silva"); // Titular
         }
     }
+
+    static void LeituraBinaria()
+    {
+        using (var fs = new FileStream("contaCorrente.txt", FileMode.Open))
+        using (var leitor = new BinaryReader(fs))
+        {
+            var numero = leitor.ReadInt32();
+            var agencia = leitor.ReadInt32();
+            var saldo = leitor.ReadDouble();
+            var titular = leitor.ReadString();
+            Console.WriteLine($"Número: {numero}");
+            Console.WriteLine($"Agência: {agencia}");
+            Console.WriteLine($"Saldo: {saldo}");
+            Console.WriteLine($"Titular: {titular}");
+        }
+    }
 }

@@ -38,6 +38,7 @@ partial class Program
             for(int i = 0; i < 100000; i++)
             {
                 escritor.WriteLine($"Linha {i}");
+                escritor.Flush(); // Força a escrita do buffer para o arquivo
                 Console.WriteLine($"Linha {i} foi escrita no arquivo. Tecle enter para adicionar mais uma linha...");
                 Console.ReadLine();
             }
